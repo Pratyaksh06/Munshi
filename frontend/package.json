@@ -11,7 +11,7 @@
     "lint": "eslint . --max-warnings 12"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@fontsource/ubuntu": "^5.3.0",
     "@fontsource/ubuntu-mono": "^5.3.0",
     "lucide-react": "^0.577.0",
