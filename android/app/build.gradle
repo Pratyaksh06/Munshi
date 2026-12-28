@@ -1,0 +1,65 @@
+plugins {
+    id "com.android.application"
+}
+
+// Release signing comes from environment variables set by scripts/build-android.ps1, which reads
+// the passwords from the Windows Credential Manager. The keystore itself lives outside the repo.
+def keystorePath = System.getenv("MUNSHI_KEYSTORE")
+
+android {
+    namespace "app.munshi"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.munshi.android"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+        testInstrumentationRunner "android.test.InstrumentationTestRunner"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("MUNSHI_KEYSTORE_PASSWORD")
+                keyAlias "munshi"
+                keyPassword System.getenv("MUNSHI_KEY_PASSWORD")
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            signingConfig keystorePath ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        warningsAsErrors false
+        checkReleaseBuilds true
+    }
+
+    packaging {
+        resources {
+            excludes += ["META-INF/**"]
+        }
+    }
+}
+
+dependencies {
+    // No third-party code ships in the app: only Android's own APIs. JUnit is for tests only.
+    testImplementation "junit:junit:4.13.2"
+}

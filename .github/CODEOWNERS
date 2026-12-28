@@ -1,0 +1,6 @@
+# Every change needs a review from the owner. Narrow this as more maintainers join.
+*                                   @Pratyaksh06
+/backend/src/munshi/security/       @Pratyaksh06
+/backend/src/munshi/migrations/     @Pratyaksh06
+/.github/                           @Pratyaksh06
+/scripts/                           @Pratyaksh06

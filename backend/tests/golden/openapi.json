@@ -1,0 +1,5380 @@
+{
+ "components": {
+  "schemas": {
+   "AccountPatch": {
+    "properties": {
+     "account_number": {
+      "anyOf": [
+       {
+        "pattern": "^\\d{6,18}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account Number"
+     },
+     "ifsc": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z]{4}0[A-Za-z0-9]{6}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ifsc"
+     },
+     "kind": {
+      "default": "savings",
+      "pattern": "^(savings|current|loan|credit_card|wallet|investment|other)$",
+      "title": "Kind",
+      "type": "string"
+     },
+     "label": {
+      "default": "",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+     },
+     "tracked": {
+      "default": true,
+      "title": "Tracked",
+      "type": "boolean"
+     }
+    },
+    "title": "AccountPatch",
+    "type": "object"
+   },
+   "AlertSender": {
+    "properties": {
+     "address": {
+      "title": "Address",
+      "type": "string"
+     },
+     "bank": {
+      "title": "Bank",
+      "type": "string"
+     }
+    },
+    "required": [
+     "address",
+     "bank"
+    ],
+    "title": "AlertSender",
+    "type": "object"
+   },
+   "AlertSenders": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/AlertSender"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "AlertSenders",
+    "type": "object"
+   },
+   "AmountsIn": {
+    "properties": {
+     "review": {
+      "maximum": 1000000000000.0,
+      "minimum": 0.0,
+      "title": "Review",
+      "type": "integer"
+     },
+     "salary_min": {
+      "maximum": 1000000000000.0,
+      "minimum": 0.0,
+      "title": "Salary Min",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "review",
+     "salary_min"
+    ],
+    "title": "AmountsIn",
+    "type": "object"
+   },
+   "BackupInfo": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "folder_bytes": {
+      "title": "Folder Bytes",
+      "type": "integer"
+     },
+     "latest_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latest At"
+     }
+    },
+    "required": [
+     "count",
+     "latest_at",
+     "folder_bytes"
+    ],
+    "title": "BackupInfo",
+    "type": "object"
+   },
+   "BudgetIn": {
+    "properties": {
+     "category": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Category",
+      "type": "string"
+     },
+     "limit": {
+      "description": "minor units per month",
+      "exclusiveMinimum": 0.0,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "category",
+     "limit"
+    ],
+    "title": "BudgetIn",
+    "type": "object"
+   },
+   "ChatIn": {
+    "properties": {
+     "messages": {
+      "items": {
+       "$ref": "#/components/schemas/Message"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Messages",
+      "type": "array"
+     }
+    },
+    "required": [
+     "messages"
+    ],
+    "title": "ChatIn",
+    "type": "object"
+   },
+   "Claim": {
+    "properties": {
+     "code": {
+      "maxLength": 12,
+      "minLength": 8,
+      "title": "Code",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "name"
+    ],
+    "title": "Claim",
+    "type": "object"
+   },
+   "ConfigIn": {
+    "properties": {
+     "api_key": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Api Key"
+     },
+     "base_url": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Base Url",
+      "type": "string"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "model": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Model",
+      "type": "string"
+     },
+     "protect_identities": {
+      "default": true,
+      "title": "Protect Identities",
+      "type": "boolean"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     }
+    },
+    "required": [
+     "enabled",
+     "provider"
+    ],
+    "title": "ConfigIn",
+    "type": "object"
+   },
+   "ConnectIn": {
+    "properties": {
+     "keys": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Keys",
+      "type": "array"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "required": [
+     "keys"
+    ],
+    "title": "ConnectIn",
+    "type": "object"
+   },
+   "Created": {
+    "properties": {
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "Created",
+    "type": "object"
+   },
+   "Credentials": {
+    "properties": {
+     "password": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Password",
+      "type": "string"
+     },
+     "username": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Username",
+      "type": "string"
+     }
+    },
+    "required": [
+     "username",
+     "password"
+    ],
+    "title": "Credentials",
+    "type": "object"
+   },
+   "CurrencyInfo": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "exponent": {
+      "title": "Exponent",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "exponent"
+    ],
+    "title": "CurrencyInfo",
+    "type": "object"
+   },
+   "CurrencyUse": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "transactions": {
+      "title": "Transactions",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "transactions"
+    ],
+    "title": "CurrencyUse",
+    "type": "object"
+   },
+   "DataVersion": {
+    "properties": {
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version"
+    ],
+    "title": "DataVersion",
+    "type": "object"
+   },
+   "DeviceClaim": {
+    "description": "What the phone gets for a correct pairing code: its token, and how far back to send.",
+    "properties": {
+     "since": {
+      "title": "Since",
+      "type": "string"
+     },
+     "token": {
+      "title": "Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "token",
+     "since"
+    ],
+    "title": "DeviceClaim",
+    "type": "object"
+   },
+   "DeviceInfo": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "last_seen_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Seen At"
+     },
+     "linked_at": {
+      "title": "Linked At",
+      "type": "string"
+     },
+     "messages": {
+      "title": "Messages",
+      "type": "integer"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "linked_at",
+     "last_seen_at",
+     "messages"
+    ],
+    "title": "DeviceInfo",
+    "type": "object"
+   },
+   "DeviceList": {
+    "properties": {
+     "apk_available": {
+      "title": "Apk Available",
+      "type": "boolean"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/DeviceInfo"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "server_names": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Server Names",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items",
+     "server_names",
+     "apk_available"
+    ],
+    "title": "DeviceList",
+    "type": "object"
+   },
+   "DeviceToken": {
+    "properties": {
+     "token": {
+      "title": "Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "token"
+    ],
+    "title": "DeviceToken",
+    "type": "object"
+   },
+   "Diagnostics": {
+    "properties": {
+     "backups": {
+      "$ref": "#/components/schemas/BackupInfo"
+     },
+     "bind_address": {
+      "title": "Bind Address",
+      "type": "string"
+     },
+     "counts": {
+      "$ref": "#/components/schemas/RowCounts"
+     },
+     "data_dir": {
+      "title": "Data Dir",
+      "type": "string"
+     },
+     "database_bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Database Bytes"
+     },
+     "jobs": {
+      "$ref": "#/components/schemas/JobsInfo"
+     },
+     "last_start_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Start Error"
+     },
+     "platform": {
+      "title": "Platform",
+      "type": "string"
+     },
+     "preferences": {
+      "$ref": "#/components/schemas/PreferenceSummary"
+     },
+     "python": {
+      "title": "Python",
+      "type": "string"
+     },
+     "schema_revision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Schema Revision"
+     },
+     "schema_up_to_date": {
+      "title": "Schema Up To Date",
+      "type": "boolean"
+     },
+     "sources": {
+      "$ref": "#/components/schemas/SourceCounts"
+     },
+     "uptime_seconds": {
+      "title": "Uptime Seconds",
+      "type": "integer"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version",
+     "python",
+     "platform",
+     "uptime_seconds",
+     "data_dir",
+     "bind_address",
+     "schema_revision",
+     "schema_up_to_date",
+     "database_bytes",
+     "backups",
+     "counts",
+     "sources",
+     "jobs",
+     "preferences",
+     "last_start_error"
+    ],
+    "title": "Diagnostics",
+    "type": "object"
+   },
+   "EffectiveAmounts": {
+    "properties": {
+     "review": {
+      "title": "Review",
+      "type": "integer"
+     },
+     "salary_min": {
+      "title": "Salary Min",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "review",
+     "salary_min"
+    ],
+    "title": "EffectiveAmounts",
+    "type": "object"
+   },
+   "FlagIn": {
+    "properties": {
+     "flagged": {
+      "title": "Flagged",
+      "type": "boolean"
+     },
+     "note": {
+      "default": "",
+      "maxLength": 255,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "flagged"
+    ],
+    "title": "FlagIn",
+    "type": "object"
+   },
+   "FlagOkIn": {
+    "properties": {
+     "ok": {
+      "default": true,
+      "title": "Ok",
+      "type": "boolean"
+     }
+    },
+    "title": "FlagOkIn",
+    "type": "object"
+   },
+   "GroupUpdate": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "GroupUpdate",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "Health": {
+    "properties": {
+     "setup_required": {
+      "title": "Setup Required",
+      "type": "boolean"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "version",
+     "setup_required"
+    ],
+    "title": "Health",
+    "type": "object"
+   },
+   "HoldingIn": {
+    "properties": {
+     "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "category": {
+      "default": "Mutual funds / SIP",
+      "title": "Category",
+      "type": "string"
+     },
+     "invested": {
+      "description": "minor units of the holding's currency",
+      "minimum": 0.0,
+      "title": "Invested",
+      "type": "integer"
+     },
+     "monthly_sip": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "minor units",
+      "title": "Monthly Sip"
+     },
+     "name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "provider": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provider"
+     },
+     "value": {
+      "description": "minor units",
+      "minimum": 0.0,
+      "title": "Value",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "invested",
+     "value",
+     "as_of"
+    ],
+    "title": "HoldingIn",
+    "type": "object"
+   },
+   "HoldingPatch": {
+    "description": "A new reading from the provider's app (any subset of fields).",
+    "properties": {
+     "as_of": {
+      "default": "0001-01-01",
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "invested": {
+      "default": 0,
+      "minimum": 0.0,
+      "title": "Invested",
+      "type": "integer"
+     },
+     "monthly_sip": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Monthly Sip"
+     },
+     "name": {
+      "default": "",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "provider": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provider"
+     },
+     "value": {
+      "default": 0,
+      "minimum": 0.0,
+      "title": "Value",
+      "type": "integer"
+     }
+    },
+    "title": "HoldingPatch",
+    "type": "object"
+   },
+   "JobRunInfo": {
+    "properties": {
+     "at": {
+      "title": "At",
+      "type": "string"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "trigger": {
+      "title": "Trigger",
+      "type": "string"
+     }
+    },
+    "required": [
+     "at",
+     "status",
+     "trigger",
+     "error"
+    ],
+    "title": "JobRunInfo",
+    "type": "object"
+   },
+   "JobsInfo": {
+    "properties": {
+     "maintenance": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JobRunInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "sync": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JobRunInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "sync",
+     "maintenance"
+    ],
+    "title": "JobsInfo",
+    "type": "object"
+   },
+   "LoanIn": {
+    "properties": {
+     "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "emi": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "minor units per month",
+      "title": "Emi"
+     },
+     "lender": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lender"
+     },
+     "name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "outstanding": {
+      "description": "minor units, as the lender's statement shows",
+      "minimum": 0.0,
+      "title": "Outstanding",
+      "type": "integer"
+     },
+     "rate_percent": {
+      "anyOf": [
+       {
+        "maximum": 60.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rate Percent"
+     }
+    },
+    "required": [
+     "name",
+     "outstanding",
+     "as_of"
+    ],
+    "title": "LoanIn",
+    "type": "object"
+   },
+   "LoanPatch": {
+    "properties": {
+     "as_of": {
+      "default": "0001-01-01",
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+     },
+     "emi": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Emi"
+     },
+     "lender": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lender"
+     },
+     "name": {
+      "default": "",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "outstanding": {
+      "default": 0,
+      "minimum": 0.0,
+      "title": "Outstanding",
+      "type": "integer"
+     },
+     "rate_percent": {
+      "anyOf": [
+       {
+        "maximum": 60.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rate Percent"
+     }
+    },
+    "title": "LoanPatch",
+    "type": "object"
+   },
+   "ManualIn": {
+    "properties": {
+     "amount": {
+      "maxLength": 20,
+      "minLength": 1,
+      "title": "Amount",
+      "type": "string"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+     },
+     "direction": {
+      "default": "debit",
+      "enum": [
+       "debit",
+       "credit"
+      ],
+      "title": "Direction",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "paid_from": {
+      "default": "cash",
+      "enum": [
+       "cash",
+       "person"
+      ],
+      "title": "Paid From",
+      "type": "string"
+     },
+     "person_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Person Id"
+     },
+     "person_name": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Person Name"
+     },
+     "repays": {
+      "anyOf": [
+       {
+        "pattern": "^[0-9a-f]{20}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repays"
+     },
+     "txn_type": {
+      "default": "expense",
+      "enum": [
+       "expense",
+       "income"
+      ],
+      "title": "Txn Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "amount",
+     "description"
+    ],
+    "title": "ManualIn",
+    "type": "object"
+   },
+   "Message": {
+    "properties": {
+     "content": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "user",
+       "assistant"
+      ],
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "role",
+     "content"
+    ],
+    "title": "Message",
+    "type": "object"
+   },
+   "NewAlertSender": {
+    "additionalProperties": false,
+    "properties": {
+     "address": {
+      "maxLength": 120,
+      "minLength": 3,
+      "title": "Address",
+      "type": "string"
+     },
+     "bank": {
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Bank",
+      "type": "string"
+     }
+    },
+    "required": [
+     "address",
+     "bank"
+    ],
+    "title": "NewAlertSender",
+    "type": "object"
+   },
+   "NewKey": {
+    "properties": {
+     "name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "NewKey",
+    "type": "object"
+   },
+   "PairingCode": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "expires_in": {
+      "title": "Expires In",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "expires_in"
+    ],
+    "title": "PairingCode",
+    "type": "object"
+   },
+   "PasswordChange": {
+    "properties": {
+     "current_password": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Current Password",
+      "type": "string"
+     },
+     "new_password": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "New Password",
+      "type": "string"
+     },
+     "unlink_phones": {
+      "default": true,
+      "title": "Unlink Phones",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "current_password",
+     "new_password"
+    ],
+    "title": "PasswordChange",
+    "type": "object"
+   },
+   "PersonIn": {
+    "properties": {
+     "account_number": {
+      "anyOf": [
+       {
+        "pattern": "^\\d{6,18}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account Number"
+     },
+     "bank_names": {
+      "items": {
+       "maxLength": 128,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Bank Names",
+      "type": "array"
+     },
+     "ifsc": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z]{4}0[A-Za-z0-9]{6}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ifsc"
+     },
+     "name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "relationship": {
+      "pattern": "^(mother|father|spouse|sibling|child|other|friend)$",
+      "title": "Relationship",
+      "type": "string"
+     },
+     "vpa": {
+      "anyOf": [
+       {
+        "maxLength": 255,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vpa"
+     }
+    },
+    "required": [
+     "name",
+     "relationship"
+    ],
+    "title": "PersonIn",
+    "type": "object"
+   },
+   "PersonMerge": {
+    "properties": {
+     "into": {
+      "title": "Into",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "into"
+    ],
+    "title": "PersonMerge",
+    "type": "object"
+   },
+   "PersonPatch": {
+    "properties": {
+     "bank_names": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bank Names"
+     },
+     "confirm": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confirm"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "relationship": {
+      "anyOf": [
+       {
+        "pattern": "^(mother|father|spouse|sibling|child|other|friend)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Relationship"
+     }
+    },
+    "title": "PersonPatch",
+    "type": "object"
+   },
+   "PreferenceSummary": {
+    "properties": {
+     "currencies": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Currencies",
+      "type": "array"
+     },
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "timezone": {
+      "title": "Timezone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "currency",
+     "currencies",
+     "timezone"
+    ],
+    "title": "PreferenceSummary",
+    "type": "object"
+   },
+   "Preferences": {
+    "properties": {
+     "amounts": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      "title": "Amounts",
+      "type": "object"
+     },
+     "currencies": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Currencies",
+      "type": "array"
+     },
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "effective_amounts": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/EffectiveAmounts"
+      },
+      "title": "Effective Amounts",
+      "type": "object"
+     },
+     "in_use": {
+      "items": {
+       "$ref": "#/components/schemas/CurrencyUse"
+      },
+      "title": "In Use",
+      "type": "array"
+     },
+     "supported": {
+      "items": {
+       "$ref": "#/components/schemas/CurrencyInfo"
+      },
+      "title": "Supported",
+      "type": "array"
+     },
+     "timezone": {
+      "title": "Timezone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "currency",
+     "currencies",
+     "timezone",
+     "amounts",
+     "effective_amounts",
+     "in_use",
+     "supported"
+    ],
+    "title": "Preferences",
+    "type": "object"
+   },
+   "PreferencesIn": {
+    "properties": {
+     "amounts": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/AmountsIn"
+      },
+      "title": "Amounts",
+      "type": "object"
+     },
+     "currencies": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Currencies",
+      "type": "array"
+     },
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "timezone": {
+      "title": "Timezone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "currency",
+     "timezone"
+    ],
+    "title": "PreferencesIn",
+    "type": "object"
+   },
+   "RegularPayment": {
+    "properties": {
+     "cadence": {
+      "title": "Cadence",
+      "type": "string"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "first": {
+      "title": "First",
+      "type": "string"
+     },
+     "fixed_amount": {
+      "title": "Fixed Amount",
+      "type": "boolean"
+     },
+     "last": {
+      "title": "Last",
+      "type": "string"
+     },
+     "last_amount": {
+      "title": "Last Amount",
+      "type": "integer"
+     },
+     "monthly_cost": {
+      "title": "Monthly Cost",
+      "type": "integer"
+     },
+     "next_due": {
+      "title": "Next Due",
+      "type": "string"
+     },
+     "payee": {
+      "title": "Payee",
+      "type": "string"
+     },
+     "payments": {
+      "title": "Payments",
+      "type": "integer"
+     },
+     "previous_amount": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Previous Amount"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "usual_amount": {
+      "title": "Usual Amount",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "payee",
+     "category",
+     "cadence",
+     "payments",
+     "first",
+     "last",
+     "last_amount",
+     "usual_amount",
+     "fixed_amount",
+     "previous_amount",
+     "next_due",
+     "status",
+     "monthly_cost",
+     "currency"
+    ],
+    "title": "RegularPayment",
+    "type": "object"
+   },
+   "RegularPayments": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/RegularPayment"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "monthly_total": {
+      "title": "Monthly Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "monthly_total"
+    ],
+    "title": "RegularPayments",
+    "type": "object"
+   },
+   "RowCounts": {
+    "properties": {
+     "artifacts": {
+      "title": "Artifacts",
+      "type": "integer"
+     },
+     "observations": {
+      "title": "Observations",
+      "type": "integer"
+     },
+     "statements": {
+      "title": "Statements",
+      "type": "integer"
+     },
+     "transactions": {
+      "title": "Transactions",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "artifacts",
+     "observations",
+     "transactions",
+     "statements"
+    ],
+    "title": "RowCounts",
+    "type": "object"
+   },
+   "RuleIn": {
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "direction": {
+      "anyOf": [
+       {
+        "pattern": "^(debit|credit)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Direction"
+     },
+     "pattern": {
+      "maxLength": 128,
+      "minLength": 4,
+      "title": "Pattern",
+      "type": "string"
+     },
+     "person_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Person Id"
+     },
+     "purpose": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Purpose"
+     },
+     "txn_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Txn Type"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "title": "RuleIn",
+    "type": "object"
+   },
+   "SessionInfo": {
+    "properties": {
+     "csrf_token": {
+      "title": "Csrf Token",
+      "type": "string"
+     },
+     "username": {
+      "title": "Username",
+      "type": "string"
+     }
+    },
+    "required": [
+     "username",
+     "csrf_token"
+    ],
+    "title": "SessionInfo",
+    "type": "object"
+   },
+   "SetupRequest": {
+    "properties": {
+     "password": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Password",
+      "type": "string"
+     },
+     "setup_code": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Setup Code",
+      "type": "string"
+     },
+     "username": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Username",
+      "type": "string"
+     }
+    },
+    "required": [
+     "username",
+     "password"
+    ],
+    "title": "SetupRequest",
+    "type": "object"
+   },
+   "Sms": {
+    "properties": {
+     "body": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+     },
+     "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+     },
+     "sender": {
+      "maxLength": 32,
+      "minLength": 3,
+      "title": "Sender",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sender",
+     "body",
+     "received_at"
+    ],
+    "title": "Sms",
+    "type": "object"
+   },
+   "SmsBatch": {
+    "properties": {
+     "messages": {
+      "items": {
+       "$ref": "#/components/schemas/Sms"
+      },
+      "maxItems": 500,
+      "title": "Messages",
+      "type": "array"
+     }
+    },
+    "required": [
+     "messages"
+    ],
+    "title": "SmsBatch",
+    "type": "object"
+   },
+   "SmsCounts": {
+    "properties": {
+     "already_had": {
+      "title": "Already Had",
+      "type": "integer"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     },
+     "stored": {
+      "title": "Stored",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "stored",
+     "already_had",
+     "skipped"
+    ],
+    "title": "SmsCounts",
+    "type": "object"
+   },
+   "SourceCounts": {
+    "properties": {
+     "email": {
+      "title": "Email",
+      "type": "integer"
+     },
+     "problems": {
+      "title": "Problems",
+      "type": "integer"
+     },
+     "sms": {
+      "title": "Sms",
+      "type": "integer"
+     },
+     "statements": {
+      "title": "Statements",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "email",
+     "sms",
+     "statements",
+     "problems"
+    ],
+    "title": "SourceCounts",
+    "type": "object"
+   },
+   "SystemStatus": {
+    "properties": {
+     "bind_address": {
+      "title": "Bind Address",
+      "type": "string"
+     },
+     "data_dir": {
+      "title": "Data Dir",
+      "type": "string"
+     },
+     "database_encrypted": {
+      "title": "Database Encrypted",
+      "type": "boolean"
+     },
+     "schema_revision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Schema Revision"
+     },
+     "schema_up_to_date": {
+      "title": "Schema Up To Date",
+      "type": "boolean"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version",
+     "data_dir",
+     "schema_revision",
+     "schema_up_to_date",
+     "database_encrypted",
+     "bind_address"
+    ],
+    "title": "SystemStatus",
+    "type": "object"
+   },
+   "TxnUpdate": {
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "confirmed": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confirmed"
+     },
+     "counterparty": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Counterparty"
+     },
+     "create_rule": {
+      "default": false,
+      "title": "Create Rule",
+      "type": "boolean"
+     },
+     "loan_with_counterparty": {
+      "default": false,
+      "title": "Loan With Counterparty",
+      "type": "boolean"
+     },
+     "not_duplicate": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Not Duplicate"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "person_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Person Id"
+     },
+     "purpose": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Purpose"
+     },
+     "refund_of": {
+      "anyOf": [
+       {
+        "pattern": "^(?:[0-9a-f]{20}|none)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Refund Of"
+     },
+     "txn_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Txn Type"
+     },
+     "void": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Void"
+     }
+    },
+    "title": "TxnUpdate",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/accounts/{account_id}": {
+   "patch": {
+    "operationId": "update_account_api_accounts__account_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "account_id",
+      "required": true,
+      "schema": {
+       "title": "Account Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AccountPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Account Api Accounts  Account Id  Patch",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Account",
+    "tags": [
+     "registry"
+    ]
+   }
+  },
+  "/api/app/android.apk": {
+   "get": {
+    "operationId": "download_apk_api_app_android_apk_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Download Apk",
+    "tags": [
+     "devices"
+    ]
+   }
+  },
+  "/api/assets": {
+   "get": {
+    "operationId": "assets_api_assets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Assets Api Assets Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Assets",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/assistant/chat": {
+   "post": {
+    "operationId": "chat_api_assistant_chat_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChatIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Chat Api Assistant Chat Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Chat",
+    "tags": [
+     "assistant"
+    ]
+   }
+  },
+  "/api/assistant/config": {
+   "get": {
+    "operationId": "get_config_api_assistant_config_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Config Api Assistant Config Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Config",
+    "tags": [
+     "assistant"
+    ]
+   },
+   "put": {
+    "operationId": "put_config_api_assistant_config_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConfigIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Put Config Api Assistant Config Put",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Config",
+    "tags": [
+     "assistant"
+    ]
+   }
+  },
+  "/api/assistant/key": {
+   "delete": {
+    "operationId": "delete_key_api_assistant_key_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Delete Key",
+    "tags": [
+     "assistant"
+    ]
+   }
+  },
+  "/api/assistant/test": {
+   "post": {
+    "description": "Checks the key and model. The request carries no financial data.",
+    "operationId": "test_api_assistant_test_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Test Api Assistant Test Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Test",
+    "tags": [
+     "assistant"
+    ]
+   }
+  },
+  "/api/audit": {
+   "get": {
+    "description": "The latest changes, newest first: what was done to which object, and when.",
+    "operationId": "audit_api_audit_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 1000,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Audit Api Audit Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Audit",
+    "tags": [
+     "export"
+    ]
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Credentials"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Login",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "operationId": "logout_api_auth_logout_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Logout",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "operationId": "me_api_auth_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Me",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/password": {
+   "post": {
+    "description": "Change the login password; every other session is signed out, and unless\n``unlink_phones`` is false every linked phone and SMS key is revoked.",
+    "operationId": "change_password_api_auth_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PasswordChange"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Change Password",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/setup": {
+   "post": {
+    "description": "First-run only: create the single local user. Needs the code `munshi init` printed.",
+    "operationId": "setup_api_auth_setup_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SetupRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Created"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Setup",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/budgets": {
+   "get": {
+    "operationId": "list_budgets_api_budgets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Budgets Api Budgets Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Budgets",
+    "tags": [
+     "planning"
+    ]
+   },
+   "put": {
+    "description": "Create or change the monthly limit for a category (in the currency being viewed).",
+    "operationId": "set_budget_api_budgets_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BudgetIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Set Budget Api Budgets Put",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set Budget",
+    "tags": [
+     "planning"
+    ]
+   }
+  },
+  "/api/budgets/{budget_id}": {
+   "delete": {
+    "operationId": "delete_budget_api_budgets__budget_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "budget_id",
+      "required": true,
+      "schema": {
+       "title": "Budget Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Budget",
+    "tags": [
+     "planning"
+    ]
+   }
+  },
+  "/api/devices": {
+   "get": {
+    "operationId": "list_devices_api_devices_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeviceList"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Devices",
+    "tags": [
+     "devices"
+    ]
+   }
+  },
+  "/api/devices/key": {
+   "post": {
+    "description": "A key for an iPhone Shortcut (which can't do the code exchange easily): made while you're\nlogged in here, shown once. Unlinking it in Settings revokes it like any phone.",
+    "operationId": "create_key_api_devices_key_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewKey"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeviceToken"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Key",
+    "tags": [
+     "devices"
+    ]
+   }
+  },
+  "/api/devices/pair": {
+   "post": {
+    "operationId": "open_pairing_api_devices_pair_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PairingCode"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Open Pairing",
+    "tags": [
+     "devices"
+    ]
+   }
+  },
+  "/api/devices/{device_id}": {
+   "delete": {
+    "operationId": "unlink_device_api_devices__device_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "device_id",
+      "required": true,
+      "schema": {
+       "title": "Device Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Unlink Device",
+    "tags": [
+     "devices"
+    ]
+   }
+  },
+  "/api/export/all.json": {
+   "get": {
+    "description": "Everything the user entered or the app derived, to inspect or move elsewhere: every\ncurrency, each row carrying its own.",
+    "operationId": "export_all_api_export_all_json_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Export All",
+    "tags": [
+     "export"
+    ]
+   }
+  },
+  "/api/export/ca-pack.zip": {
+   "get": {
+    "description": "A zip of CSV files for one tax year (Apr-Mar; ``tax_year=2026`` is Apr 2026 - Mar 2027).",
+    "operationId": "export_ca_pack_api_export_ca_pack_zip_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "tax_year",
+      "required": true,
+      "schema": {
+       "maximum": 2100,
+       "minimum": 2000,
+       "title": "Tax Year",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Export Ca Pack",
+    "tags": [
+     "export"
+    ]
+   }
+  },
+  "/api/export/transactions.csv": {
+   "get": {
+    "description": "Every matching transaction (same filters as the list), oldest first, no row limit.",
+    "operationId": "export_csv_api_export_transactions_csv_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start"
+      }
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "txn_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Txn Type"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "in": "query",
+      "name": "review",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Review"
+      }
+     },
+     {
+      "in": "query",
+      "name": "person_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Person Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Export Csv",
+    "tags": [
+     "export"
+    ]
+   }
+  },
+  "/api/family": {
+   "get": {
+    "operationId": "family_api_family_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Family Api Family Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Family",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/flags": {
+   "get": {
+    "description": "Live flags and your own marks, newest first, with how many of each kind.",
+    "operationId": "list_flags_api_flags_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "days",
+      "required": false,
+      "schema": {
+       "default": 90,
+       "maximum": 3650,
+       "minimum": 1,
+       "title": "Days",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Flags Api Flags Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Flags",
+    "tags": [
+     "flags"
+    ]
+   }
+  },
+  "/api/flow": {
+   "get": {
+    "description": "Sankey data: money sources → your accounts → where it went.",
+    "operationId": "flow_api_flow_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start"
+      }
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Flow Api Flow Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Flow",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/groups/{group_id}": {
+   "patch": {
+    "operationId": "update_group_api_groups__group_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "group_id",
+      "required": true,
+      "schema": {
+       "title": "Group Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GroupUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Group Api Groups  Group Id  Patch",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Group",
+    "tags": [
+     "stories"
+    ]
+   }
+  },
+  "/api/health": {
+   "get": {
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/api/help/gmail-setup": {
+   "get": {
+    "description": "docs/gmail-setup.md, linked from the Sources page (no financial content).",
+    "operationId": "gmail_setup_guide_api_help_gmail_setup_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Gmail Setup Guide"
+   }
+  },
+  "/api/holdings": {
+   "get": {
+    "operationId": "list_holdings_api_holdings_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Holdings Api Holdings Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Holdings",
+    "tags": [
+     "holdings"
+    ]
+   },
+   "post": {
+    "operationId": "add_holding_api_holdings_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HoldingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Add Holding Api Holdings Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Holding",
+    "tags": [
+     "holdings"
+    ]
+   }
+  },
+  "/api/holdings/{holding_id}": {
+   "delete": {
+    "operationId": "delete_holding_api_holdings__holding_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "holding_id",
+      "required": true,
+      "schema": {
+       "title": "Holding Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Holding",
+    "tags": [
+     "holdings"
+    ]
+   },
+   "patch": {
+    "operationId": "update_holding_api_holdings__holding_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "holding_id",
+      "required": true,
+      "schema": {
+       "title": "Holding Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HoldingPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Holding Api Holdings  Holding Id  Patch",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Holding",
+    "tags": [
+     "holdings"
+    ]
+   }
+  },
+  "/api/loan-accounts": {
+   "get": {
+    "operationId": "list_loans_api_loan_accounts_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Loans Api Loan Accounts Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Loans",
+    "tags": [
+     "planning"
+    ]
+   },
+   "post": {
+    "operationId": "add_loan_api_loan_accounts_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Add Loan Api Loan Accounts Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Loan",
+    "tags": [
+     "planning"
+    ]
+   }
+  },
+  "/api/loan-accounts/{loan_id}": {
+   "delete": {
+    "operationId": "delete_loan_api_loan_accounts__loan_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "loan_id",
+      "required": true,
+      "schema": {
+       "title": "Loan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Loan",
+    "tags": [
+     "planning"
+    ]
+   },
+   "patch": {
+    "operationId": "update_loan_api_loan_accounts__loan_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "loan_id",
+      "required": true,
+      "schema": {
+       "title": "Loan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoanPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Loan Api Loan Accounts  Loan Id  Patch",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Loan",
+    "tags": [
+     "planning"
+    ]
+   }
+  },
+  "/api/loans": {
+   "get": {
+    "operationId": "loans_api_loans_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Loans Api Loans Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Loans",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/manual-transactions": {
+   "post": {
+    "operationId": "add_manual_api_manual_transactions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ManualIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Add Manual Api Manual Transactions Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Manual",
+    "tags": [
+     "stories"
+    ]
+   }
+  },
+  "/api/manual-transactions/{key}": {
+   "delete": {
+    "operationId": "delete_manual_api_manual_transactions__key__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Manual",
+    "tags": [
+     "stories"
+    ]
+   }
+  },
+  "/api/meta": {
+   "get": {
+    "operationId": "meta_api_meta_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Meta Api Meta Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Meta",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/monthly": {
+   "get": {
+    "operationId": "monthly_api_monthly_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "months",
+      "required": false,
+      "schema": {
+       "default": 12,
+       "maximum": 36,
+       "minimum": 1,
+       "title": "Months",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Monthly Api Monthly Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Monthly",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/people": {
+   "post": {
+    "operationId": "add_person_api_people_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PersonIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Add Person Api People Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Person",
+    "tags": [
+     "registry"
+    ]
+   }
+  },
+  "/api/people/{person_id}": {
+   "delete": {
+    "description": "Remove a person, their accounts and the rules that name them (listed in the audit log).",
+    "operationId": "delete_person_api_people__person_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "person_id",
+      "required": true,
+      "schema": {
+       "title": "Person Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Person",
+    "tags": [
+     "registry"
+    ]
+   },
+   "patch": {
+    "operationId": "update_person_api_people__person_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "person_id",
+      "required": true,
+      "schema": {
+       "title": "Person Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PersonPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Person Api People  Person Id  Patch",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Person",
+    "tags": [
+     "registry"
+    ]
+   }
+  },
+  "/api/people/{person_id}/merge": {
+   "post": {
+    "description": "One person recorded twice (e.g. \"Leela M N Chand\" and \"Chandan Leela M\"): move everything\nto ``into`` and keep both spellings so future payments match.",
+    "operationId": "merge_person_api_people__person_id__merge_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "person_id",
+      "required": true,
+      "schema": {
+       "title": "Person Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PersonMerge"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Merge Person Api People  Person Id  Merge Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Merge Person",
+    "tags": [
+     "registry"
+    ]
+   }
+  },
+  "/api/preferences": {
+   "get": {
+    "operationId": "get_preferences_api_preferences_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Preferences"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Preferences",
+    "tags": [
+     "preferences"
+    ]
+   },
+   "put": {
+    "operationId": "put_preferences_api_preferences_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreferencesIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Preferences"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Preferences",
+    "tags": [
+     "preferences"
+    ]
+   }
+  },
+  "/api/recurring": {
+   "get": {
+    "description": "Payments that repeat at a steady rhythm: when the next is due, and what changed.",
+    "operationId": "regular_payments_api_recurring_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegularPayments"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Regular Payments",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/review": {
+   "get": {
+    "operationId": "review_api_review_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Review Api Review Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Review",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/rules": {
+   "get": {
+    "operationId": "rules_api_rules_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Rules Api Rules Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Rules",
+    "tags": [
+     "registry"
+    ]
+   },
+   "post": {
+    "description": "Add a rule. ``matches`` is how many existing transactions its pattern names.",
+    "operationId": "add_rule_api_rules_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RuleIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Add Rule Api Rules Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Rule",
+    "tags": [
+     "registry"
+    ]
+   }
+  },
+  "/api/rules/{rule_id}": {
+   "delete": {
+    "operationId": "delete_rule_api_rules__rule_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rule_id",
+      "required": true,
+      "schema": {
+       "title": "Rule Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Rule",
+    "tags": [
+     "registry"
+    ]
+   }
+  },
+  "/api/salary-cycle": {
+   "get": {
+    "description": "The current salary cycle (credit to credit) and what the previous one cost.",
+    "operationId": "salary_cycle_api_salary_cycle_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Salary Cycle Api Salary Cycle Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Salary Cycle",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/senders": {
+   "get": {
+    "description": "The bank alert senders the user added.",
+    "operationId": "senders_api_senders_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AlertSenders"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Senders",
+    "tags": [
+     "sources"
+    ]
+   },
+   "post": {
+    "operationId": "add_sender_api_senders_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewAlertSender"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AlertSenders"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Sender",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/senders/{address}": {
+   "delete": {
+    "description": "Stop fetching and reading a sender's mail. What was already read stays.",
+    "operationId": "remove_sender_api_senders__address__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "address",
+      "required": true,
+      "schema": {
+       "title": "Address",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AlertSenders"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remove Sender",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/source-plugins": {
+   "get": {
+    "description": "The installed sources (installed packages and your own) and any file that failed to load.",
+    "operationId": "source_plugins_api_source_plugins_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Source Plugins Api Source Plugins Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Source Plugins",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/source-plugins/reload": {
+   "post": {
+    "description": "Read the sources folder again, then re-read every stored message with the new parsers.",
+    "operationId": "reload_source_plugins_api_source_plugins_reload_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Reload Source Plugins Api Source Plugins Reload Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Reload Source Plugins",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/sources": {
+   "get": {
+    "operationId": "sources_api_sources_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Sources Api Sources Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Sources",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/sources/gmail/client-file": {
+   "post": {
+    "description": "Move the newest client_secret*.json out of the Downloads folder into app storage.",
+    "operationId": "gmail_client_file_api_sources_gmail_client_file_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "boolean"
+           }
+          ]
+         },
+         "title": "Response Gmail Client File Api Sources Gmail Client File Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Gmail Client File",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/sources/gmail/connect": {
+   "post": {
+    "operationId": "gmail_connect_api_sources_gmail_connect_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "title": "Response Gmail Connect Api Sources Gmail Connect Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Gmail Connect",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/sources/gmail/disconnect": {
+   "post": {
+    "operationId": "gmail_disconnect_api_sources_gmail_disconnect_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Gmail Disconnect Api Sources Gmail Disconnect Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Gmail Disconnect",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/sources/gmail/sync": {
+   "post": {
+    "operationId": "gmail_sync_api_sources_gmail_sync_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "title": "Response Gmail Sync Api Sources Gmail Sync Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Gmail Sync",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/sources/reprocess": {
+   "post": {
+    "operationId": "reprocess_api_sources_reprocess_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "integer"
+         },
+         "title": "Response Reprocess Api Sources Reprocess Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Reprocess",
+    "tags": [
+     "sources"
+    ]
+   }
+  },
+  "/api/spending": {
+   "get": {
+    "description": "Spend analysis for a month (2026-10), salary cycle (S2026-09, or \"cycle\" for the current\none) or year (2026; the financial year is Jan-Dec).",
+    "operationId": "spending_api_spending_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "period",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 10,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Period"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Spending Api Spending Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Spending",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/statements": {
+   "get": {
+    "operationId": "list_statements_api_statements_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Statements Api Statements Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Statements",
+    "tags": [
+     "statements"
+    ]
+   },
+   "post": {
+    "operationId": "upload_statement_api_statements_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "person_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Person Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "file_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 255,
+         "minLength": 1,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "File Name"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Upload Statement Api Statements Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload Statement",
+    "tags": [
+     "statements"
+    ]
+   }
+  },
+  "/api/statements/{statement_id}": {
+   "delete": {
+    "operationId": "delete_statement_api_statements__statement_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "statement_id",
+      "required": true,
+      "schema": {
+       "title": "Statement Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Statement",
+    "tags": [
+     "statements"
+    ]
+   },
+   "get": {
+    "operationId": "statement_detail_api_statements__statement_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "statement_id",
+      "required": true,
+      "schema": {
+       "title": "Statement Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Statement Detail Api Statements  Statement Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Statement Detail",
+    "tags": [
+     "statements"
+    ]
+   }
+  },
+  "/api/summary": {
+   "get": {
+    "operationId": "summary_api_summary_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start"
+      }
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Summary Api Summary Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Summary",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/system/data-version": {
+   "get": {
+    "description": "A fingerprint of the data, cheap enough to poll: it changes whenever an email or statement\narrives, a sync or import runs, anything is edited, or the ledger is rebuilt differently.\nThe UI polls it and refreshes what it shows when it changes.",
+    "operationId": "data_version_api_system_data_version_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DataVersion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Data Version",
+    "tags": [
+     "system"
+    ]
+   }
+  },
+  "/api/system/diagnostics": {
+   "get": {
+    "description": "What a bug report needs, in one place, with nothing private in it: versions, where the data\nis and how big, row counts, the last sync and backup, and why the last start failed.\nNo names, amounts, addresses or keys.",
+    "operationId": "diagnostics_api_system_diagnostics_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Diagnostics"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Diagnostics",
+    "tags": [
+     "system"
+    ]
+   }
+  },
+  "/api/system/freshness": {
+   "get": {
+    "description": "How current the numbers are: newest bank alert and SMS, how far statements reach, and\nthe last backup with its restore drill. Shown on the Overview so a stopped import or a\nfailed backup can't hide behind a convincing dashboard.",
+    "operationId": "freshness_api_system_freshness_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Freshness Api System Freshness Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Freshness",
+    "tags": [
+     "system"
+    ]
+   }
+  },
+  "/api/system/status": {
+   "get": {
+    "operationId": "status_api_system_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SystemStatus"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Status",
+    "tags": [
+     "system"
+    ]
+   }
+  },
+  "/api/tips": {
+   "get": {
+    "description": "Tips built only from the user's own transactions (see ledger/tips.py).",
+    "operationId": "tips_api_tips_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Tips Api Tips Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Tips",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/trail": {
+   "get": {
+    "description": "Where the money you sent to family went next, through their accounts.",
+    "operationId": "money_trail_api_trail_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Money Trail Api Trail Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Money Trail",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/transactions": {
+   "get": {
+    "operationId": "transactions_api_transactions_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start"
+      }
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "txn_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Txn Type"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "in": "query",
+      "name": "review",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Review"
+      }
+     },
+     {
+      "in": "query",
+      "name": "flagged",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Flagged"
+      }
+     },
+     {
+      "in": "query",
+      "name": "person_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Person Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 2000,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Transactions Api Transactions Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Transactions",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/transactions/{key}": {
+   "get": {
+    "operationId": "transaction_detail_api_transactions__key__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Transaction Detail Api Transactions  Key  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Transaction Detail",
+    "tags": [
+     "finance"
+    ]
+   },
+   "patch": {
+    "operationId": "update_transaction_api_transactions__key__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TxnUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Transaction Api Transactions  Key  Patch",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Transaction",
+    "tags": [
+     "finance"
+    ]
+   }
+  },
+  "/api/transactions/{key}/connect": {
+   "delete": {
+    "operationId": "disconnect_api_transactions__key__connect_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Disconnect Api Transactions  Key  Connect Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Disconnect",
+    "tags": [
+     "stories"
+    ]
+   },
+   "post": {
+    "operationId": "connect_api_transactions__key__connect_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConnectIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Connect Api Transactions  Key  Connect Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Connect",
+    "tags": [
+     "stories"
+    ]
+   }
+  },
+  "/api/transactions/{key}/flag": {
+   "post": {
+    "description": "Mark a transaction to come back to (or remove the mark). No totals change.",
+    "operationId": "mark_api_transactions__key__flag_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FlagIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "title": "Response Mark Api Transactions  Key  Flag Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Mark",
+    "tags": [
+     "flags"
+    ]
+   }
+  },
+  "/api/transactions/{key}/flag-ok": {
+   "post": {
+    "description": "\"Looks fine\": hide the automatic flags on this transaction (or bring them back).",
+    "operationId": "looks_fine_api_transactions__key__flag_ok_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FlagOkIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "title": "Response Looks Fine Api Transactions  Key  Flag Ok Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Looks Fine",
+    "tags": [
+     "flags"
+    ]
+   }
+  },
+  "/api/v1/devices/claim": {
+   "post": {
+    "operationId": "claim_api_v1_devices_claim_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Claim"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeviceClaim"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Claim",
+    "tags": [
+     "devices"
+    ]
+   }
+  },
+  "/api/v1/sms": {
+   "post": {
+    "description": "Store a batch of bank SMS from a linked phone, then rebuild once.",
+    "operationId": "receive_sms_api_v1_sms_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SmsBatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SmsCounts"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Receive Sms",
+    "tags": [
+     "devices"
+    ]
+   }
+  }
+ }
+}

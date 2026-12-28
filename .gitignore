@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+coverage.xml
+
+# Frontend
+node_modules/
+dist/
+
+# Never commit data, secrets or credentials
+*.db
+*.db-wal
+*.db-shm
+.env
+*.env
+client_secret*.json
+google_client_secret*.json
+*recovery*kit*
+*.eml
+*.pdf
+*.xlsx
+*.xls
+*.csv
+!**/tests/fixtures/**/*.csv
+!**/tests/fixtures/**/*.eml
+
+# chart snapshot builds
+.snap/
+*.tsbuildinfo
+
+# generated code map (see docs/adr/0001-codebase-map-for-ai-sessions.md)
+graphify-out/

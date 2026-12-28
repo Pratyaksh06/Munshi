@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#0D3B36</color>
+    <color name="marigold">#E3A838</color>
+    <color name="paper">#F3F1EB</color>
+    <color name="ic_launcher_background">#0D3B36</color>
+    <style name="Theme.Munshi" parent="@android:style/Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/ink</item>
+        <item name="android:colorPrimaryDark">@color/ink</item>
+        <item name="android:colorAccent">@color/marigold</item>
+        <item name="android:windowBackground">@color/paper</item>
+    </style>
+</resources>

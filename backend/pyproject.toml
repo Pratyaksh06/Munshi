@@ -1,0 +1,89 @@
+[project]
+name = "munshi"
+version = "0.1.0"
+description = "Local-first personal finance ledger with pluggable transaction sources"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20.0",
+    "argon2-cffi>=25.1.0",
+    "fastapi>=0.143.0",
+    "google-api-python-client>=2.201.0",
+    "google-auth-oauthlib>=1.5.0",
+    "keyring>=25.7.0",
+    "platformdirs>=4.3",
+    "mcp>=1.10",
+    "pydantic>=2.14.1",
+    "pydantic-settings>=2.15.0",
+    "sqlalchemy>=2.1.4",
+    "sqlcipher3-wheels>=0.5.7",
+    "tzdata>=2026.5",
+    "uvicorn[standard]>=0.54.0",
+    "pdfminer-six>=20260107",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "munshi"
+
+[project.scripts]
+munshi = "munshi.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "DTZ"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # ₹ and similar characters are intentional
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "E501"]
+"src/munshi/platform/migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["munshi"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+    "sqlcipher3", "sqlcipher3.*", "keyring", "keyring.*",
+    "googleapiclient", "googleapiclient.*", "google_auth_oauthlib", "google_auth_oauthlib.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["munshi.ingest.gmail"]
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::DeprecationWarning:munshi.*"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.13.1",
+    "hypothesis>=6.169.0",
+    "mypy>=2.4.0",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.17.0",
+]
+
+[tool.coverage.run]
+source = ["munshi"]
+branch = true
+omit = ["src/munshi/platform/migrations/*", "src/munshi/__main__.py"]
+
+[tool.coverage.report]
+# The floor can only go up. It is the measured total (85%) with a little room for the one test file
+# that needs `hypothesis`, which some machines cannot run.
+fail_under = 83
+show_missing = false
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
