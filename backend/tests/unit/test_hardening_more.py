@@ -32,9 +32,12 @@ def test_an_invented_username_is_slowed_like_a_real_one_and_no_other() -> None:
     for _ in range(throttle.free):
         throttle.record_failure(unknown_name("ghost"))
     assert throttle.retry_after(unknown_name("ghost")) > 0
-    others = [unknown_name(f"name{i}") for i in range(20)]
-    # A shared counter would delay every one of them, which would single out the real account.
-    assert sum(throttle.retry_after(n) > 0 for n in others) <= 1
+    # A shared counter would delay every invented name, which would single out the real account.
+    # The buckets are salted per run, so a name or two may land in ghost's: leave those out.
+    names = (unknown_name(f"name{i}") for i in range(50))
+    others = [n for n in names if n != unknown_name("ghost")]
+    assert len(others) > 40
+    assert not any(throttle.retry_after(n) for n in others)
 
 
 @pytest.mark.parametrize(
