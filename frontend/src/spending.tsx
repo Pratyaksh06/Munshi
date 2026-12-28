@@ -100,7 +100,7 @@ export function SpendingPage({ meta, openTxn, nav, params = {} }: { meta: Meta; 
               onPick={(m) => setKey(mode === "cycle" ? `S${m}` : m)} />
           </Card>
           {d.trend.groups.length > 0 && (
-            <Card title="Group × month" sub="Darker = more spent">
+            <Card title="Group × month" sub="Stronger shade = more spent">
               <SpendMatrix months={d.trend.months} rows={d.trend.groups.map((g) => ({ category: g.group, values: g.values }))} />
             </Card>
           )}

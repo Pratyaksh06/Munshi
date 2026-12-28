@@ -6,6 +6,7 @@ and versions follow [Semantic Versioning](https://semver.org/) (see [CONTRIBUTIN
 ## [Unreleased]
 
 ### Changed
+- Dark mode is charcoal grey with a hint of purple instead of black.
 - No bank's name is built in any more. Add your bank by name on **Sources & sync** so its texts,
   emails and statements are matched; an unknown bank is listed under its own short code.
 

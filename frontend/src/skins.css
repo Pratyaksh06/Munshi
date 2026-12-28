@@ -79,20 +79,21 @@
   --cell-r: 0px;
 }
 :root[data-skin="minimalistic"][data-theme="dark"] {
-  --bg: #0e0e0e; --surface: #0e0e0e; --surface-2: #181818; --surface-3: #232323;
-  --border: #242424; --border-strong: #3a3a3a;
-  --text: #f2f2f2; --text-2: #b0b0b0; --ink-muted: #7d7d7d;
-  --grid: #1c1c1c; --axis: #3a3a3a;
-  --accent: #f2f2f2; --accent-text: #f2f2f2; --accent-ink: #0e0e0e; --accent-soft: #1d1d1d;
-  --gold: #a8a8a8; --gold-mark: #7d7d7d; --gold-soft: #1d1d1d;
-  --good: #6fc08f; --good-soft: #14201a; --bad: #ee8b7c; --bad-soft: #2a1613;
-  --warn: #d9b45c; --warn-soft: #231d0e; --warn-border: #433616;
-  --cell-empty: #181818; --on-strong: #0e0e0e;
-  --ink-card: #f2f2f2; --ink-card-2: #dcdcdc; --ink-card-text: #0e0e0e; --ink-card-muted: #5a5a5a; --ink-card-accent: #0e0e0e;
-  --overlay: rgb(0 0 0 / 0.6);
+  /* Charcoal grey with a little purple, rather than black: cards sit a step lighter than the page. */
+  --bg: #242229; --surface: #2d2a34; --surface-2: #37333f; --surface-3: #433e4d;
+  --border: #3f3b49; --border-strong: #5a5468;
+  --text: #f2f2f2; --text-2: #c4c1cc; --ink-muted: #9f9baa;
+  --grid: #37333f; --axis: #5a5468;
+  --accent: #f2f2f2; --accent-text: #f2f2f2; --accent-ink: #242229; --accent-soft: #39353f;
+  --gold: #b8b4c2; --gold-mark: #9f9baa; --gold-soft: #39353f;
+  --good: #7ccb9b; --good-soft: #23362d; --bad: #f29a8d; --bad-soft: #402b2b;
+  --warn: #dfbc68; --warn-soft: #3a3322; --warn-border: #5d4d24;
+  --cell-empty: #38343f; --on-strong: #242229;
+  --ink-card: #f2f2f2; --ink-card-2: #dcdcdc; --ink-card-text: #242229; --ink-card-muted: #5a5468; --ink-card-accent: #242229;
+  --overlay: rgb(17 14 22 / 0.6);
   --s-blue: #f2f2f2; --s-orange: #7d7d7d; --s-aqua: #8fb3c1; --s-yellow: #d9c58f;
   --s-magenta: #cfa6b6; --s-green: #8fb398; --s-violet: #aaa4c8; --s-red: #ee8b7c;
-  --seq-1: #1c1c1c; --seq-2: #343434; --seq-3: #5c5c5c; --seq-4: #9a9a9a; --seq-5: #f2f2f2;
+  --seq-1: #453f52; --seq-2: #5a5468; --seq-3: #7b748a; --seq-4: #afaaba; --seq-5: #f2f2f2;
 }
 
 /* Layout: one hairline bar, text links, a single narrow column. */
@@ -261,8 +262,8 @@
   --glass-line: rgb(255 255 255 / 0.09);
   --glass-shine: rgb(255 255 255 / 0.09);
   --glass-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.7);
-  --wash-a: rgb(160 170 190 / 0.09); --wash-b: rgb(170 170 180 / 0.07);
-  --wash-c: rgb(150 170 170 / 0.06); --wash-d: rgb(180 170 160 / 0.06);
+  --wash-a: rgb(170 145 215 / 0.10); --wash-b: rgb(185 165 215 / 0.07);
+  --wash-c: rgb(150 145 200 / 0.07); --wash-d: rgb(190 160 200 / 0.06);
 }
 
 /* The wash: fixed, so the page scrolls over it and there is always something to see through. */

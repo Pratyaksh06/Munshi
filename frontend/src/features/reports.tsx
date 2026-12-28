@@ -32,7 +32,7 @@ export function Reports({ meta }: { meta: Meta }) {
           <CaPack today={meta.today} />
         </span>
       </div>
-      <Card title="Spending matrix" sub="Category × month. Darker = more">
+      <Card title="Spending matrix" sub="Category × month. Stronger shade = more">
         {m.data ? <SpendMatrix months={m.data.matrix.months} rows={m.data.matrix.rows} /> : <Skeleton h={260} />}
       </Card>
       <Card title="Monthly summary">
